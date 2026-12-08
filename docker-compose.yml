@@ -16,7 +16,9 @@ services:
       retries: 20
 
   app:
-    build: .
+    build:
+      context: .
+      network: host
     environment:
       DATABASE_URL: postgresql://sellerhub:sellerhub@db:5432/sellerhub
       JWT_SECRET: local-dev-secret-change-me-for-production-please
